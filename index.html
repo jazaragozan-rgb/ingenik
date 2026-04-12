@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ingenik Studio · Diseño Mecánico Industrial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #E86C2F;
+  --orange-dark: #C45A20;
+  --orange-light: #F5956A;
+  --amber: #F0A500;
+  --dark: #0F0F0F;
+  --mid: #3A3A3A;
+  --gray: #6B6B6B;
+  --muted: #9A9A9A;
+  --border: #E0E0E0;
+  --surface: #F6F6F4;
+  --surface2: #EFEFED;
+  --bg: #FFFFFF;
+  --text: #1A1A1A;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg); color: var(--text);
+  font-size: 16px; line-height: 1.6; overflow-x: hidden;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 68px;
+  transition: transform .3s ease;
+}
+.topbar-logo { display: flex; align-items: center; }
+.topbar-logo img { height: 36px; width: auto; display: block; }
+.topbar-nav { display: flex; gap: 32px; align-items: center; }
+.topbar-nav a {
+  font-size: 13px; font-weight: 500; letter-spacing: 0.5px;
+  color: var(--gray); text-decoration: none;
+  text-transform: uppercase; transition: color .2s;
+}
+.topbar-nav a:hover { color: var(--orange); }
+.topbar-cta {
+  background: var(--orange); color: #fff;
+  font-size: 12px; font-weight: 600; letter-spacing: 1px;
+  text-transform: uppercase; text-decoration: none;
+  padding: 10px 22px; border-radius: 2px;
+  transition: background .2s, transform .15s;
+}
+.topbar-cta:hover { background: var(--orange-dark); transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh; padding: 128px 48px 88px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+  position: relative; border-bottom: 1px solid var(--border);
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px; opacity: 0.3; pointer-events: none;
+}
+.hero-left { position: relative; z-index: 1; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--orange); margin-bottom: 28px;
+}
+.hero-tag::before { content: ''; width: 24px; height: 2px; background: var(--orange); }
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(60px, 6.5vw, 100px);
+  line-height: 0.93; letter-spacing: 1px;
+  color: var(--dark); margin-bottom: 32px;
+}
+.hero-title em { font-style: normal; color: var(--orange); }
+.hero-desc {
+  font-size: 17px; font-weight: 300; color: var(--gray);
+  max-width: 480px; line-height: 1.75; margin-bottom: 44px;
+}
+.hero-desc strong { color: var(--text); font-weight: 500; }
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--orange); color: #fff;
+  font-size: 13px; font-weight: 600; letter-spacing: 1px;
+  text-transform: uppercase; text-decoration: none;
+  padding: 16px 32px; border-radius: 2px;
+  transition: background .2s, transform .15s; display: inline-block;
+}
+.btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); }
+.btn-outline {
+  border: 1.5px solid var(--border); color: var(--text);
+  font-size: 13px; font-weight: 500; letter-spacing: 0.5px;
+  text-decoration: none; padding: 16px 32px; border-radius: 2px;
+  transition: border-color .2s, color .2s; display: inline-block;
+}
+.btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+.hero-right { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px; }
+
+
+
+
+
+
+
+
+.hero-tools {
+  background: var(--dark); color: white;
+  padding: 20px 28px; border-radius: 4px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.tools-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.tools-list { display: flex; gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
+.tool-chip { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1px; color: var(--orange); }
+
+/* ── SECTIONS ── */
+section { padding: 96px 48px; border-bottom: 1px solid var(--border); }
+.section-tag {
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--orange); display: flex; align-items: center; gap: 8px; margin-bottom: 16px;
+}
+.section-tag::before { content: ''; width: 20px; height: 2px; background: var(--orange); }
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 5vw, 64px); letter-spacing: 1px;
+  color: var(--dark); line-height: 1; margin-bottom: 48px;
+}
+
+/* ── SERVICIOS ── */
+.servicios-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 0; border: 1px solid var(--border);
+}
+.servicio-card {
+  padding: 36px 32px; border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transition: background .2s; position: relative; overflow: hidden;
+}
+.servicio-card:nth-child(3n) { border-right: none; }
+.servicio-card:nth-last-child(-n+3) { border-bottom: none; }
+.servicio-card:hover { background: var(--surface); }
+.servicio-card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--orange); transform: scaleX(0); transform-origin: left;
+  transition: transform .3s ease;
+}
+.servicio-card:hover::after { transform: scaleX(1); }
+.srv-num { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--muted); margin-bottom: 14px; }
+.srv-title { font-size: 17px; font-weight: 600; color: var(--dark); margin-bottom: 10px; line-height: 1.3; }
+.srv-desc { font-size: 14px; color: var(--gray); line-height: 1.65; }
+.srv-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+.srv-tag {
+  font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1px;
+  color: var(--orange); background: rgba(232,108,47,0.08);
+  padding: 4px 10px; border-radius: 2px; border: 1px solid rgba(232,108,47,0.2);
+}
+
+/* ── PROCESO ── */
+.proceso-section { background: var(--surface); }
+.proceso-steps {
+  display: grid; grid-template-columns: repeat(5,1fr);
+  gap: 0; position: relative;
+}
+.proceso-steps::before {
+  content: ''; position: absolute; top: 28px; left: 10%; right: 10%;
+  height: 1px; background: var(--border);
+}
+.proceso-step { padding: 0 20px; text-align: center; }
+.step-circle {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: white; border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--gray);
+  position: relative; z-index: 1; transition: all .25s;
+}
+.proceso-step:hover .step-circle { background: var(--orange); border-color: var(--orange); color: white; transform: scale(1.08); }
+.step-title { font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+.step-desc { font-size: 12.5px; color: var(--gray); line-height: 1.5; }
+
+/* ── TARIFAS ── */
+.tarifas-intro {
+  max-width: 680px; font-size: 16px; color: var(--gray); line-height: 1.7;
+  margin-bottom: 48px; margin-top: -24px;
+}
+.tarifas-intro strong { color: var(--text); }
+.tarifas-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.tarifas-list { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); }
+.tarifa-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 24px; border-bottom: 1px solid var(--border); transition: background .15s;
+}
+.tarifa-row:last-child { border-bottom: none; }
+.tarifa-row:hover { background: var(--surface); }
+.tarifa-name { font-size: 15px; font-weight: 500; color: var(--dark); }
+.tarifa-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.tarifa-price { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--orange); letter-spacing: 1px; white-space: nowrap; margin-left: 24px; }
+.tarifas-note {
+  margin-top: 12px; padding: 14px 18px;
+  background: rgba(232,108,47,0.06); border: 1px solid rgba(232,108,47,0.18);
+  border-radius: 2px; font-size: 12.5px; color: var(--gray); line-height: 1.6;
+}
+.tarifas-note strong { color: var(--orange); }
+.aside-card {
+  background: var(--dark); color: white;
+  padding: 36px; border-radius: 4px; margin-bottom: 20px;
+}
+.aside-title { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 1px; color: var(--orange); margin-bottom: 16px; }
+.aside-body { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.7; }
+.aside-guarantees { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.guarantee { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: rgba(255,255,255,0.82); }
+.guarantee-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); flex-shrink: 0; margin-top: 6px; }
+.pago-note { border: 1px solid var(--border); padding: 20px 24px; border-radius: 4px; font-size: 13.5px; color: var(--gray); line-height: 1.6; }
+.pago-note strong { color: var(--dark); }
+
+/* ── SOBRE NOSOTROS ── */
+.sobre-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.sobre-intro { font-size: 18px; font-weight: 300; color: var(--gray); line-height: 1.7; margin-bottom: 24px; }
+.sobre-intro strong { color: var(--text); font-weight: 500; }
+.sobre-body { font-size: 15px; color: var(--gray); line-height: 1.75; margin-bottom: 32px; }
+.skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.skill-item {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.5px;
+  color: var(--mid); padding: 10px 14px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 2px;
+}
+.skill-dot { width: 6px; height: 6px; background: var(--orange); border-radius: 50%; flex-shrink: 0; }
+.sobre-visual { display: flex; flex-direction: column; gap: 20px; }
+.exp-item { display: grid; grid-template-columns: 80px 1fr; padding: 20px 0; border-bottom: 1px solid var(--border); }
+.exp-item:last-child { border-bottom: none; }
+.exp-year { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 1px; padding-top: 3px; }
+.exp-role { font-size: 14px; font-weight: 500; color: var(--dark); }
+.exp-company { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.exp-desc { font-size: 13px; color: var(--gray); margin-top: 6px; line-height: 1.5; }
+.cert-strip { background: var(--surface); border: 1px solid var(--border); padding: 20px 24px; border-radius: 4px; }
+.cert-strip-title { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.certs { display: flex; flex-wrap: wrap; gap: 8px; }
+.cert-badge { font-size: 12px; font-weight: 500; color: var(--orange); background: rgba(232,108,47,0.08); border: 1px solid rgba(232,108,47,0.25); padding: 5px 12px; border-radius: 2px; }
+
+/* ── CONTACTO ── */
+.contacto-section { background: var(--dark); color: white; border-bottom: none; }
+.contacto-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.contacto-left .section-tag { color: var(--orange-light); }
+.contacto-left .section-tag::before { background: var(--orange-light); }
+.contacto-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px,6vw,80px); letter-spacing: 1px; color: white; line-height: 0.95; margin-bottom: 24px; }
+.contacto-title em { font-style: normal; color: var(--orange); }
+.contacto-desc { font-size: 16px; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 40px; }
+.contacto-links { display: flex; flex-direction: column; gap: 14px; }
+.contact-link {
+  display: flex; align-items: center; gap: 16px; text-decoration: none;
+  padding: 18px 24px; background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; transition: all .2s;
+}
+.contact-link:hover { background: rgba(232,108,47,0.12); border-color: rgba(232,108,47,0.4); transform: translateX(4px); }
+.contact-link-icon { color: var(--orange); font-size: 18px; width: 20px; text-align: center; }
+.contact-link-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 2px; font-family: 'DM Mono', monospace; }
+.contact-link-value { font-size: 15px; color: white; }
+.contacto-right { display: flex; flex-direction: column; gap: 16px; }
+.response-card { background: var(--orange); color: white; padding: 36px; border-radius: 4px; }
+.response-num { font-family: 'Bebas Neue', sans-serif; font-size: 64px; color: white; line-height: 1; letter-spacing: 2px; }
+.response-label { font-size: 14px; color: rgba(255,255,255,0.8); margin-top: 4px; }
+.response-note { font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 12px; line-height: 1.6; }
+.cta-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 32px; border-radius: 4px; }
+.cta-card-title { font-size: 16px; font-weight: 500; color: white; margin-bottom: 8px; }
+.cta-card-body { font-size: 13.5px; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 20px; }
+.btn-white { display: inline-block; background: white; color: var(--dark); font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; padding: 13px 28px; border-radius: 2px; transition: background .2s; }
+.btn-white:hover { background: var(--surface2); }
+
+/* ── FOOTER ── */
+footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06); padding: 28px 48px; display: flex; justify-content: space-between; align-items: center; }
+.footer-logo img { height: 28px; width: auto; filter: brightness(0) invert(1); }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); font-family: 'DM Mono', monospace; }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { font-size: 12px; color: rgba(255,255,255,0.4); text-decoration: none; }
+.footer-links a:hover { color: var(--orange); }
+
+/* ── ANIMATIONS ── */
+.fade-up { opacity: 1; transform: translateY(0); transition: opacity .6s ease, transform .6s ease; }
+.js-anim .fade-up { opacity: 0; transform: translateY(24px); }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.stagger > * { opacity: 1; transform: translateY(0); transition: opacity .5s ease, transform .5s ease; }
+.js-anim .stagger > * { opacity: 0; transform: translateY(20px); }
+.stagger.visible > *:nth-child(1) { opacity:1; transform:translateY(0); transition-delay:.05s; }
+.stagger.visible > *:nth-child(2) { opacity:1; transform:translateY(0); transition-delay:.12s; }
+.stagger.visible > *:nth-child(3) { opacity:1; transform:translateY(0); transition-delay:.19s; }
+.stagger.visible > *:nth-child(4) { opacity:1; transform:translateY(0); transition-delay:.26s; }
+.stagger.visible > *:nth-child(5) { opacity:1; transform:translateY(0); transition-delay:.33s; }
+.stagger.visible > *:nth-child(6) { opacity:1; transform:translateY(0); transition-delay:.40s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .topbar { padding: 0 24px; }
+  .topbar-nav { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 100px 24px 64px; gap: 48px; }
+  section { padding: 64px 24px; }
+  .servicios-grid { grid-template-columns: 1fr 1fr; }
+  .servicio-card:nth-child(3n) { border-right: 1px solid var(--border); }
+  .servicio-card:nth-child(2n) { border-right: none; }
+  .proceso-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .proceso-steps::before { display: none; }
+  .tarifas-layout { grid-template-columns: 1fr; gap: 32px; }
+  .sobre-layout { grid-template-columns: 1fr; gap: 48px; }
+  .contacto-layout { grid-template-columns: 1fr; gap: 48px; }
+  footer { flex-direction: column; gap: 16px; text-align: center; padding: 24px; }
+}
+@media (max-width: 600px) {
+  .servicios-grid { grid-template-columns: 1fr; }
+  .servicio-card { border-right: none !important; }
+  .skills-grid { grid-template-columns: 1fr; }
+}
+
+/* ── PORTFOLIO ── */
+.portfolio-section { background: var(--bg); }
+
+.portfolio-filters {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;
+}
+.portfolio-subfilters {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px;
+}
+.pf-btn {
+  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1.5px;
+  text-transform: uppercase; padding: 9px 20px; border-radius: 2px; cursor: pointer;
+  border: 1.5px solid var(--border); background: transparent; color: var(--gray);
+  transition: all .2s;
+}
+.pf-btn:hover { border-color: var(--orange); color: var(--orange); }
+.pf-btn.active { background: var(--orange); border-color: var(--orange); color: white; }
+.pf-subbtn {
+  font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1px;
+  text-transform: uppercase; padding: 7px 16px; border-radius: 2px; cursor: pointer;
+  border: 1.5px solid var(--border); background: transparent; color: var(--gray);
+  transition: all .2s;
+}
+.pf-subbtn:hover { border-color: var(--orange); color: var(--orange); }
+.pf-subbtn.active { background: var(--orange); border-color: var(--orange); color: white; }
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.pf-card {
+  position: relative; overflow: hidden;
+  aspect-ratio: 4/3;
+  background: var(--surface2);
+  cursor: pointer;
+}
+.pf-card.hidden { display: none; }
+
+.pf-card img {
+  width: 100%; height: 100%; object-fit: cover;
+  display: block;
+  transition: transform .45s ease;
+}
+.pf-card:hover img { transform: scale(1.06); }
+
+.pf-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(15,15,15,0.88) 0%, rgba(15,15,15,0.15) 55%, transparent 100%);
+  opacity: 0; transition: opacity .3s ease;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 24px;
+}
+.pf-card:hover .pf-overlay { opacity: 1; }
+
+.pf-cat {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--orange); margin-bottom: 6px;
+}
+.pf-subcat {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: rgba(255,255,255,0.75); margin-bottom: 8px;
+}
+.pf-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px; letter-spacing: 0.5px; color: white; line-height: 1.1;
+}
+.pf-desc { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 6px; line-height: 1.5; }
+
+.pf-zoom-btn {
+  position: absolute; top: 16px; right: 16px;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 16px; cursor: pointer;
+  opacity: 0; transition: opacity .3s, background .2s;
+  text-decoration: none;
+}
+.pf-card:hover .pf-zoom-btn { opacity: 1; }
+.pf-zoom-btn:hover { background: var(--orange); border-color: var(--orange); }
+
+/* Empty state */
+.pf-empty {
+  grid-column: 1/-1; text-align: center;
+  padding: 64px 24px; color: var(--muted);
+  font-size: 14px; line-height: 1.7;
+}
+.pf-empty-icon { font-size: 40px; margin-bottom: 16px; display: block; }
+
+/* Placeholder cards (cuando no hay imágenes) */
+.pf-placeholder {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 10px; padding: 20px; text-align: center;
+}
+.pf-placeholder-icon { font-size: 32px; opacity: 0.3; }
+.pf-placeholder-label {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Lightbox */
+.lb-backdrop {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(10,10,10,0.95);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .3s ease;
+}
+.lb-backdrop.open { opacity: 1; pointer-events: all; }
+.lb-inner {
+  position: relative; max-width: 90vw; max-height: 90vh;
+  display: flex; flex-direction: column; align-items: center;
+}
+.lb-img {
+  max-width: 88vw; max-height: 80vh;
+  object-fit: contain; border-radius: 2px;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+}
+.lb-info {
+  margin-top: 20px; text-align: center;
+}
+.lb-cat {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--orange);
+  margin-bottom: 6px;
+}
+.lb-title { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: white; letter-spacing: 1px; }
+.lb-desc { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+.lb-close {
+  position: fixed; top: 24px; right: 28px;
+  font-size: 28px; color: rgba(255,255,255,0.5); cursor: pointer;
+  background: none; border: none; line-height: 1; transition: color .2s;
+}
+.lb-close:hover { color: white; }
+.lb-nav {
+  position: fixed; top: 50%; transform: translateY(-50%);
+  font-size: 28px; color: rgba(255,255,255,0.4); cursor: pointer;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  transition: all .2s; z-index: 10;
+}
+.lb-nav:hover { background: rgba(232,108,47,0.3); border-color: var(--orange); color: white; }
+.lb-prev { left: 24px; }
+.lb-next { right: 24px; }
+.lb-counter {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+  font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 2px;
+  color: rgba(255,255,255,0.35);
+}
+
+/* Portfolio CTA */
+.portfolio-cta {
+  margin-top: 48px; padding: 32px 36px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 4px; display: flex; align-items: center;
+  justify-content: space-between; gap: 24px; flex-wrap: wrap;
+}
+.portfolio-cta-title { font-size: 17px; font-weight: 600; color: var(--dark); margin-bottom: 4px; }
+.portfolio-cta-body { font-size: 14px; color: var(--gray); }
+
+@media (max-width: 900px) {
+  .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+  .lb-nav { display: none; }
+}
+@media (max-width: 600px) {
+  .portfolio-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar" id="topbar">
+  <div class="topbar-logo">
+    <img src="ingenik-logo.png" alt="Ingenik Studio">
+  </div>
+  <nav class="topbar-nav">
+    <a href="#servicios">Servicios</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#tarifas">Tarifas</a>
+    <a href="#sobre-nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <a href="/cdn-cgi/l/email-protection#640c0b0805240d0a03010a0d0f4a171011000d0b" class="topbar-cta">Contactar</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Estudio de Ingeniería Mecánica Industrial</div>
+    <h1 class="hero-title">
+      DISEÑO<br>
+      <em>MECÁNICO</em><br>
+      INDUSTRIAL
+    </h1>
+    <p class="hero-desc">
+      Convertimos ideas en piezas reales. En Ingenik Studio ofrecemos
+      <strong>diseño 3D, planos técnicos y coordinación de fabricación</strong>
+      como servicio integral — con presupuesto cerrado y plazo garantizado.
+    </p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-primary">Contactar ahora</a>
+      <a href="#servicios" class="btn-outline">Ver servicios</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-tools">
+      <div class="tools-label">Herramientas</div>
+      <div class="tools-list">
+        <span class="tool-chip">SolidWorks</span>
+        <span class="tool-chip">FEA</span>
+        <span class="tool-chip">CNC</span>
+        <span class="tool-chip">GD&amp;T</span>
+        <span class="tool-chip">KeyShot</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section-tag">Servicios</div>
+  <h2 class="section-title fade-up">LO QUE PODEMOS<br>HACER POR TI</h2>
+  <div class="servicios-grid stagger">
+    <div class="servicio-card">
+      <div class="srv-num">01</div>
+      <div class="srv-title">Diseño Mecánico 3D</div>
+      <p class="srv-desc">Modelado 3D paramétrico de piezas y ensamblajes complejos en SolidWorks. Entregamos archivos nativos + STEP/IGES listos para fabricar.</p>
+      <div class="srv-tags"><span class="srv-tag">SolidWorks</span><span class="srv-tag">STEP</span><span class="srv-tag">Ensamblajes</span></div>
+    </div>
+    <div class="servicio-card">
+      <div class="srv-num">02</div>
+      <div class="srv-title">Fabricación Integral</div>
+      <p class="srv-desc">Gestionamos el ciclo productivo completo: mecanizado CNC, chapa metálica, soldadura y acabados superficiales. Un solo interlocutor.</p>
+      <div class="srv-tags"><span class="srv-tag">CNC</span><span class="srv-tag">Chapa</span><span class="srv-tag">Soldadura</span></div>
+    </div>
+    <div class="servicio-card">
+      <div class="srv-num">03</div>
+      <div class="srv-title">Renderizado 3D</div>
+      <p class="srv-desc">Producimos imágenes fotorrealistas y animaciones técnicas para presentaciones, catálogos y licitaciones industriales. Entrega en 24-48h.</p>
+      <div class="srv-tags"><span class="srv-tag">KeyShot</span><span class="srv-tag">3000px+</span><span class="srv-tag">PNG/JPG</span></div>
+    </div>
+    <div class="servicio-card">
+      <div class="srv-num">04</div>
+      <div class="srv-title">Consultoría Técnica</div>
+      <p class="srv-desc">Realizamos análisis FEA, optimizamos diseños existentes y reducimos costes de fabricación. Informe técnico detallado con recomendaciones.</p>
+      <div class="srv-tags"><span class="srv-tag">FEA</span><span class="srv-tag">Optimización</span><span class="srv-tag">Informe</span></div>
+    </div>
+    <div class="servicio-card">
+      <div class="srv-num">05</div>
+      <div class="srv-title">Planos Técnicos</div>
+      <p class="srv-desc">Elaboramos documentación técnica completa: planos de taller GD&amp;T, listas de materiales BOM y especificaciones según norma ISO/ASME.</p>
+      <div class="srv-tags"><span class="srv-tag">GD&amp;T</span><span class="srv-tag">BOM</span><span class="srv-tag">ISO</span></div>
+    </div>
+    <div class="servicio-card">
+      <div class="srv-num">06</div>
+      <div class="srv-title">Apoyo Técnico</div>
+      <p class="srv-desc">Ofrecemos soporte continuo durante y después del proyecto: revisiones, modificaciones y optimizaciones. 30 días incluidos en cada entrega.</p>
+      <div class="srv-tags"><span class="srv-tag">30 días</span><span class="srv-tag">Revisiones</span><span class="srv-tag">Post-entrega</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso" class="proceso-section">
+  <div class="section-tag">Cómo trabajamos</div>
+  <h2 class="section-title fade-up">NUESTRO PROCESO<br>DE TRABAJO</h2>
+  <div class="proceso-steps stagger">
+    <div class="proceso-step">
+      <div class="step-circle">01</div>
+      <div class="step-title">Briefing</div>
+      <p class="step-desc">Reunión para definir requisitos, plazos y entregables exactos del proyecto.</p>
+    </div>
+    <div class="proceso-step">
+      <div class="step-circle">02</div>
+      <div class="step-title">Propuesta</div>
+      <p class="step-desc">Precio fijo y plazo garantizado por escrito en 24-48h. Sin sorpresas.</p>
+    </div>
+    <div class="proceso-step">
+      <div class="step-circle">03</div>
+      <div class="step-title">Diseño</div>
+      <p class="step-desc">Desarrollo iterativo con revisiones hasta la aprobación del cliente.</p>
+    </div>
+    <div class="proceso-step">
+      <div class="step-circle">04</div>
+      <div class="step-title">Validación</div>
+      <p class="step-desc">Aprobación técnica antes de proceder a fabricación o documentación final.</p>
+    </div>
+    <div class="proceso-step">
+      <div class="step-circle">05</div>
+      <div class="step-title">Entrega</div>
+      <p class="step-desc">Documentación completa + archivos nativos + 30 días de soporte incluido.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="portfolio-section">
+  <div class="section-tag">Portfolio</div>
+  <h2 class="section-title fade-up">NUESTROS<br>PROYECTOS</h2>
+
+  <!-- Filtros -->
+  <div class="portfolio-filters" id="pf-filters">
+    <button class="pf-btn active" data-cat="todos">Todos</button>
+    <!-- Los filtros de categoría se generan automáticamente desde JS -->
+  </div>
+  <div class="portfolio-subfilters" id="pf-subfilters"></div>
+
+  <!-- Grid de proyectos -->
+  <div class="portfolio-grid" id="pf-grid">
+    <!-- Las tarjetas se generan automáticamente desde el array PORTFOLIO_PROJECTS -->
+  </div>
+
+  <!-- CTA -->
+  <div class="portfolio-cta">
+    <div class="portfolio-cta-text">
+      <div class="portfolio-cta-title">¿Tienes un proyecto similar?</div>
+      <div class="portfolio-cta-body">Cuéntanos qué necesitas y te enviamos propuesta en menos de 24 horas.</div>
+    </div>
+    <a href="#contacto" class="btn-primary">Hablemos</a>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lb-backdrop" id="lb-backdrop">
+  <button class="lb-close" id="lb-close">✕</button>
+  <button class="lb-nav lb-prev" id="lb-prev">‹</button>
+  <button class="lb-nav lb-next" id="lb-next">›</button>
+  <div class="lb-inner">
+    <img src="" alt="" class="lb-img" id="lb-img">
+    <div class="lb-info">
+      <div class="lb-cat" id="lb-cat"></div>
+      <div class="lb-title" id="lb-title"></div>
+      <div class="lb-desc" id="lb-desc"></div>
+    </div>
+  </div>
+  <div class="lb-counter" id="lb-counter"></div>
+</div>
+
+<!-- TARIFAS -->
+<section id="tarifas">
+  <div class="section-tag">Tarifas</div>
+  <h2 class="section-title fade-up">TARIFAS<br>ORIENTATIVAS</h2>
+  <p class="tarifas-intro">
+    Publicamos precios estimados para que puedas valorar si encajamos con tu proyecto antes de contactarnos.
+    <strong>Cada proyecto recibe su presupuesto personalizado</strong> tras el briefing — estos valores son
+    puntos de partida, no precios cerrados.
+  </p>
+  <div class="tarifas-layout">
+    <div>
+      <div class="tarifas-list">
+        <div class="tarifa-row">
+          <div class="tarifa-info">
+            <div class="tarifa-name">Diseño básico</div>
+            <div class="tarifa-desc">Plano técnico o modelado 3D de pieza simple</div>
+          </div>
+          <div class="tarifa-price">desde 150 €</div>
+        </div>
+        <div class="tarifa-row">
+          <div class="tarifa-info">
+            <div class="tarifa-name">Diseño completo</div>
+            <div class="tarifa-desc">Ensamblaje complejo + planos + BOM completa</div>
+          </div>
+          <div class="tarifa-price">desde 600 €</div>
+        </div>
+        <div class="tarifa-row">
+          <div class="tarifa-info">
+            <div class="tarifa-name">Renderizado 3D</div>
+            <div class="tarifa-desc">Set de 5 imágenes fotorrealistas alta resolución</div>
+          </div>
+          <div class="tarifa-price">desde 200 €</div>
+        </div>
+        <div class="tarifa-row">
+          <div class="tarifa-info">
+            <div class="tarifa-name">Consultoría / FEA</div>
+            <div class="tarifa-desc">Análisis o revisión técnica de proyecto</div>
+          </div>
+          <div class="tarifa-price">desde 80 €/h</div>
+        </div>
+        <div class="tarifa-row">
+          <div class="tarifa-info">
+            <div class="tarifa-name">Proyecto integral</div>
+            <div class="tarifa-desc">Diseño + fabricación coordinada + documentación</div>
+          </div>
+          <div class="tarifa-price">A medida</div>
+        </div>
+        <div class="tarifa-row">
+          <div class="tarifa-info">
+            <div class="tarifa-name">Soporte mensual</div>
+            <div class="tarifa-desc">Horas técnicas recurrentes (retainer mensual)</div>
+          </div>
+          <div class="tarifa-price">desde 400 €/mes</div>
+        </div>
+      </div>
+      <div class="tarifas-note">
+        <strong>Precios orientativos sin IVA.</strong> El presupuesto definitivo depende del alcance,
+        complejidad y plazo de cada proyecto. Pago: 50% al inicio · 50% en la entrega.
+        Escríbenos con los detalles y te enviamos propuesta en 24h.
+      </div>
+    </div>
+    <div class="tarifas-aside">
+      <div class="aside-card">
+        <div class="aside-title">Precio cerrado siempre</div>
+        <div class="aside-body">Antes de empezar cualquier proyecto recibes un presupuesto detallado con precio fijo y plazo garantizado. Sin revisiones al alza ni costes ocultos.</div>
+        <div class="aside-guarantees">
+          <div class="guarantee"><div class="guarantee-dot"></div><span>Presupuesto cerrado sin costes adicionales</span></div>
+          <div class="guarantee"><div class="guarantee-dot"></div><span>Revisiones incluidas en cada fase</span></div>
+          <div class="guarantee"><div class="guarantee-dot"></div><span>Plazo garantizado por contrato</span></div>
+          <div class="guarantee"><div class="guarantee-dot"></div><span>Archivos nativos entregados al cliente</span></div>
+        </div>
+      </div>
+      <div class="pago-note">
+        <strong>¿No sabes qué necesitas exactamente?</strong><br>
+        Sin problema. Con una llamada de 30 minutos definimos el alcance y te enviamos propuesta personalizada.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE NOSOTROS -->
+<section id="sobre-nosotros" class="proceso-section">
+  <div class="sobre-layout">
+    <div class="sobre-text">
+      <div class="section-tag">Sobre nosotros</div>
+      <h2 class="section-title">INGENIK<br><em style="font-style:normal;color:var(--orange)">STUDIO</em></h2>
+      <p class="sobre-intro">
+        <strong>Estudio de ingeniería mecánica industrial</strong> especializado en diseño 3D,
+        fabricación y consultoría técnica para empresas e industria.
+      </p>
+      <p class="sobre-body">
+        Trabajamos directamente con empresas industriales, estudios de ingeniería y fabricantes
+        que necesitan un equipo técnico de confianza. Sin intermediarios, con comunicación
+        directa y resultados medibles.<br><br>
+        Nuestro enfoque es integral: desde el primer boceto hasta la pieza entregada, todo
+        lo coordinamos nosotros. Eso garantiza coherencia técnica, control de calidad y un
+        único punto de responsabilidad para el cliente.
+      </p>
+      <div class="skills-grid">
+        <div class="skill-item"><div class="skill-dot"></div>SolidWorks</div>
+        <div class="skill-item"><div class="skill-dot"></div>Análisis FEA</div>
+        <div class="skill-item"><div class="skill-dot"></div>Diseño GD&amp;T</div>
+        <div class="skill-item"><div class="skill-dot"></div>Mecanizado CNC</div>
+        <div class="skill-item"><div class="skill-dot"></div>KeyShot / Render</div>
+        <div class="skill-item"><div class="skill-dot"></div>Norma ISO/ASME</div>
+        <div class="skill-item"><div class="skill-dot"></div>Chapa y soldadura</div>
+        <div class="skill-item"><div class="skill-dot"></div>Gestión de proyectos</div>
+      </div>
+    </div>
+    <div class="sobre-visual">
+      <div class="exp-timeline">
+        <div class="exp-item">
+          <div class="exp-year">2015–<br>HOY</div>
+          <div>
+            <div class="exp-role">Ingenik Studio</div>
+            <div class="exp-company">Estudio independiente · Sevilla</div>
+            <div class="exp-desc">Diseño 3D, planos técnicos, renderizado y coordinación de fabricación para clientes industriales en España y Europa.</div>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-year">2012–<br>2015</div>
+          <div>
+            <div class="exp-role">Ingeniería de Diseño</div>
+            <div class="exp-company">Empresa Industrial</div>
+            <div class="exp-desc">Desarrollo de componentes mecánicos, análisis FEA y gestión de proveedores de mecanizado.</div>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-year">2007–<br>2012</div>
+          <div>
+            <div class="exp-role">Grado en Ingeniería Mecánica</div>
+            <div class="exp-company">Universidad de Sevilla</div>
+            <div class="exp-desc">Especialización en diseño de máquinas y fabricación industrial.</div>
+          </div>
+        </div>
+      </div>
+      <div class="cert-strip">
+        <div class="cert-strip-title">Certificaciones y herramientas</div>
+        <div class="certs">
+          <span class="cert-badge">SolidWorks CSWA</span>
+          <span class="cert-badge">FEA / Simulación</span>
+          <span class="cert-badge">ISO 1101 GD&amp;T</span>
+          <span class="cert-badge">CNC Programación</span>
+          <span class="cert-badge">KeyShot Rendering</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contacto-section">
+  <div class="contacto-layout">
+    <div class="contacto-left">
+      <div class="section-tag">Contacto</div>
+      <h2 class="contacto-title">¿EMPEZAMOS<br>TU <em>PROYECTO</em>?</h2>
+      <p class="contacto-desc">Cuéntanos lo que necesitas. Te respondemos en menos de 24 horas con una propuesta detallada: precio fijo, plazo concreto y alcance claro.</p>
+      <div class="contacto-links">
+        <a href="/cdn-cgi/l/email-protection#a5cdcac9c4e5cccbc2c0cbccce8bd6d1d0c1ccca" class="contact-link">
+          <div class="contact-link-icon">✉</div>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-value"><span class="__cf_email__" data-cfemail="38505754597851565f5d565153164b4c4d5c5157">[email&#160;protected]</span></div>
+          </div>
+        </a>
+        <a href="tel:+346XXXXXXXX" class="contact-link">
+          <div class="contact-link-icon">☎</div>
+          <div>
+            <div class="contact-link-label">Teléfono / WhatsApp</div>
+            <div class="contact-link-value">+34 6XX XXX XXX</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/company/ingenik-studio" target="_blank" class="contact-link">
+          <div class="contact-link-icon">in</div>
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-value">linkedin.com/company/ingenik-studio</div>
+          </div>
+        </a>
+        <a href="https://ingenik.studio" target="_blank" class="contact-link">
+          <div class="contact-link-icon">🌐</div>
+          <div>
+            <div class="contact-link-label">Web</div>
+            <div class="contact-link-value">ingenik.studio</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="contacto-right">
+      <div class="response-card">
+        <div class="response-num">&lt; 24H</div>
+        <div class="response-label">Tiempo de respuesta garantizado</div>
+        <div class="response-note">Mándanos un email o WhatsApp con una descripción breve de tu proyecto. Te respondemos con presupuesto y plazo en menos de 24 horas.</div>
+      </div>
+      <div class="cta-card">
+        <div class="cta-card-title">¿No sabes exactamente qué necesitas?</div>
+        <div class="cta-card-body">Sin problema. Con una llamada de 30 minutos definimos juntos el alcance, el plazo y el presupuesto adecuado para tu proyecto.</div>
+        <a href="/cdn-cgi/l/email-protection#056d6a6964456c6b62606b6c6e2b767170616c6a3a7670676f60667138466a6b767069716420373571c6ac666b6c6664" class="btn-white">Pedir llamada gratuita</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><img src="ingenik-logo.png" alt="Ingenik Studio"></div>
+  <div class="footer-copy">© 2025 · Ingenik Studio · Sevilla</div>
+  <div class="footer-links">
+    <a href="#servicios">Servicios</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#tarifas">Tarifas</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+
+// ================================================================
+// PORTFOLIO — CONFIGURACIÓN
+// ================================================================
+//
+//  Para añadir un proyecto:
+//  1. Coloca la imagen en la carpeta  portfolio/
+//  2. Añade un objeto al array con estos campos:
+//
+//  {
+//    img:   'portfolio/nombre-archivo.jpg',   // ruta relativa
+//    title: 'Nombre del proyecto',
+//    cat:   'Diseño 3D',                      // categoría para el filtro
+//    desc:  'Descripción breve (opcional)',
+//  }
+//
+//  Categorías sugeridas:
+//  'Diseño 3D' | 'Fabricación' | 'Renderizado' | 'Planos técnicos' | 'Consultoría'
+//
+// ================================================================
+
+const PORTFOLIO_PROJECTS = [
+
+  // ── AÑADE TUS PROYECTOS AQUÍ ────────────────────────────────
+  //
+  // Ejemplo (descomenta y edita):
+  //
+  // { img: 'portfolio/soporte-cnc.jpg',    title: 'Soporte CNC',         cat: 'Diseño 3D',      desc: 'Soporte de aluminio mecanizado para célula robotizada.' },
+  // { img: 'portfolio/chasis-soldado.jpg', title: 'Chasis soldado',      cat: 'Fabricación',    desc: 'Chasis de acero S275 para máquina de envasado.' },
+  // { img: 'portfolio/render-bomba.jpg',   title: 'Bomba centrífuga',    cat: 'Renderizado',    desc: 'Render fotorrealista para catálogo industrial.' },
+  // { img: 'portfolio/planos-valvula.jpg', title: 'Válvula de corte',    cat: 'Planos técnicos',desc: 'Planos GD&T completos, tolerancias ISO.' },
+  // { img: 'portfolio/fea-soporte.jpg',    title: 'Análisis FEA',        cat: 'Consultoría',    desc: 'Análisis tensional con optimización de masa.' },
+
+  { img: 'portfolio/VISTA_1_FUENGIROLA_RENDER.jpg', title: 'Proyecto diseño de módulos buffet', cat: 'Renderizado', subcat: 'Buffet', desc: 'Render de módulo de buffet para proyecto arquitectónico.' },
+  { img: 'portfolio/CAFE_CENTRAL_VISTA_GENERAL_RENDER.jpg', title: 'Diseño integral cocina industrial', cat: 'Renderizado', subcat: 'Cocina industrial', desc: 'Render de iluminación y atmósfera para proyecto de cocina industrial.' },
+  { img: 'portfolio/Cocina_industrial_cuarto frio.jpg', title: 'Cocina industrial — cuarto frío', cat: 'Renderizado', subcat: 'Cocina industrial', desc: 'Render de cuarto frío industrial para proyecto gastronómico, enfocado en circulación y eficiencia térmica.' },
+  { img: 'portfolio/Modulo_frio_buffet_hotel.jpg', title: 'Proyecto diseño de módulos buffet', cat: 'Renderizado', subcat: 'Buffet', desc: 'Render de equipamiento frío para buffet de hotel.' },
+
+  { img: 'portfolio/vivienda_unifamiliar_1.jpg', title: 'Render ejemplo vivienda unifamiliar', cat: 'Renderizado', subcat: 'Vivienda unifamiliar', desc: 'Proyecto residencial independiente: fachada principal version 1.' },
+  { img: 'portfolio/vivienda_unifamiliar_2.jpg', title: 'Render ejemplo vivienda unifamiliar', cat: 'Renderizado', subcat: 'Vivienda unifamiliar', desc: 'Proyecto residencial independiente: fachada principal version 2.' },
+  { img: 'portfolio/vivienda_unifamiliar_3.jpg', title: 'Render ejemplo vivienda unifamiliar', cat: 'Renderizado', subcat: 'Vivienda unifamiliar', desc: 'Proyecto residencial independiente: fachada principal version 3.' },
+  { img: 'portfolio/vivienda_unifamiliar_4.jpg', title: 'Render ejemplo vivienda unifamiliar', cat: 'Renderizado', subcat: 'Vivienda unifamiliar', desc: 'Proyecto residencial independiente: patio interior.' },
+  { img: 'portfolio/vivienda_unifamiliar_5.jpg', title: 'Render ejemplo vivienda unifamiliar', cat: 'Renderizado', subcat: 'Vivienda unifamiliar', desc: 'Proyecto residencial independiente: fachada principal version 4.' },
+
+];
+
+// ================================================================
+// MOTOR DEL PORTFOLIO — no es necesario editar nada debajo
+// ================================================================
+
+(function () {
+  const grid    = document.getElementById('pf-grid');
+  const filters = document.getElementById('pf-filters');
+  const backdrop = document.getElementById('lb-backdrop');
+  const lbImg   = document.getElementById('lb-img');
+  const lbCat   = document.getElementById('lb-cat');
+  const lbTitle = document.getElementById('lb-title');
+  const lbDesc  = document.getElementById('lb-desc');
+  const lbCount = document.getElementById('lb-counter');
+
+  let currentFilter = 'todos';
+  let currentSubfilter = 'todos';
+  let lightboxIndex = 0;
+  let visibleProjects = [];
+
+  // ── Build filter buttons ──
+  const subfilters = document.getElementById('pf-subfilters');
+  const cats = [...new Set(PORTFOLIO_PROJECTS.map(p => p.cat))];
+  cats.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'pf-btn';
+    btn.dataset.cat = cat;
+    btn.textContent = cat;
+    filters.appendChild(btn);
+  });
+  buildSubfilters(currentFilter);
+
+  function buildSubfilters(category) {
+    const matching = PORTFOLIO_PROJECTS
+      .filter(p => category === 'todos' || p.cat === category)
+      .map(p => p.subcat || 'General');
+    const subs = ['todos', ...new Set(matching)];
+    subfilters.innerHTML = '';
+
+    subs.forEach(sub => {
+      const btn = document.createElement('button');
+      btn.className = 'pf-subbtn' + (sub === currentSubfilter ? ' active' : '');
+      btn.dataset.subcat = sub;
+      btn.textContent = sub === 'todos' ? 'Todas' : sub;
+      subfilters.appendChild(btn);
+    });
+  }
+
+  // ── Build cards ──
+  function buildGrid() {
+    grid.innerHTML = '';
+    visibleProjects = PORTFOLIO_PROJECTS.filter(p => {
+      const matchesCat = currentFilter === 'todos' || p.cat === currentFilter;
+      const matchesSub = currentSubfilter === 'todos' || p.subcat === currentSubfilter;
+      return matchesCat && matchesSub;
+    });
+
+    if (PORTFOLIO_PROJECTS.length === 0) {
+      grid.innerHTML = `
+        <div class="pf-empty">
+          <span class="pf-empty-icon">📁</span>
+          <strong>Portfolio en construcción</strong><br>
+          Coloca tus imágenes en la carpeta <code style="font-family:monospace;background:#f0f0f0;padding:2px 6px;border-radius:2px">portfolio/</code>
+          y añade cada proyecto al array <code style="font-family:monospace;background:#f0f0f0;padding:2px 6px;border-radius:2px">PORTFOLIO_PROJECTS</code>
+          en el código fuente de esta página.
+        </div>`;
+      return;
+    }
+
+    if (visibleProjects.length === 0) {
+      grid.innerHTML = `<div class="pf-empty"><span class="pf-empty-icon">🔍</span>No hay proyectos en esta categoría todavía.</div>`;
+      return;
+    }
+
+    visibleProjects.forEach((proj, i) => {
+      const card = document.createElement('div');
+      card.className = 'pf-card';
+      card.dataset.index = i;
+
+      if (proj.img) {
+        card.innerHTML = `
+          <img src="${proj.img}" alt="${proj.title}" loading="lazy">
+          <div class="pf-overlay">
+            <div class="pf-cat">${proj.cat}</div>
+            <div class="pf-subcat">${proj.subcat}</div>
+            <div class="pf-title">${proj.title}</div>
+            ${proj.desc ? `<div class="pf-desc">${proj.desc}</div>` : ''}
+          </div>
+          <button class="pf-zoom-btn" title="Ver en grande">⤢</button>`;
+      } else {
+        card.innerHTML = `
+          <div class="pf-placeholder">
+            <span class="pf-placeholder-icon">🔧</span>
+            <span class="pf-placeholder-label">${proj.cat}</span>
+          </div>
+          <div class="pf-overlay">
+            <div class="pf-cat">${proj.cat}</div>
+            <div class="pf-subcat">${proj.subcat}</div>
+            <div class="pf-title">${proj.title}</div>
+            ${proj.desc ? `<div class="pf-desc">${proj.desc}</div>` : ''}
+          </div>`;
+      }
+
+      card.addEventListener('click', () => openLightbox(i));
+      grid.appendChild(card);
+    });
+  }
+
+  // ── Filter clicks ──
+  filters.addEventListener('click', e => {
+    if (!e.target.matches('.pf-btn')) return;
+    currentFilter = e.target.dataset.cat;
+    currentSubfilter = 'todos';
+    document.querySelectorAll('.pf-btn').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    buildSubfilters(currentFilter);
+    buildGrid();
+  });
+
+  subfilters.addEventListener('click', e => {
+    if (!e.target.matches('.pf-subbtn')) return;
+    currentSubfilter = e.target.dataset.subcat;
+    document.querySelectorAll('.pf-subbtn').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    buildGrid();
+  });
+
+  // ── Lightbox ──
+  function openLightbox(i) {
+    if (visibleProjects.length === 0) return;
+    lightboxIndex = i;
+    updateLightbox();
+    backdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    backdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function updateLightbox() {
+    const p = visibleProjects[lightboxIndex];
+    if (!p) return;
+    lbImg.src   = p.img || '';
+    lbImg.alt   = p.title;
+    lbCat.textContent   = p.cat;
+    lbTitle.textContent = p.title;
+    lbDesc.textContent  = p.desc || '';
+    lbCount.textContent = `${lightboxIndex + 1} / ${visibleProjects.length}`;
+    lbImg.style.display = p.img ? 'block' : 'none';
+  }
+
+  document.getElementById('lb-close').addEventListener('click', closeLightbox);
+  backdrop.addEventListener('click', e => { if (e.target === backdrop) closeLightbox(); });
+
+  document.getElementById('lb-prev').addEventListener('click', () => {
+    lightboxIndex = (lightboxIndex - 1 + visibleProjects.length) % visibleProjects.length;
+    updateLightbox();
+  });
+  document.getElementById('lb-next').addEventListener('click', () => {
+    lightboxIndex = (lightboxIndex + 1) % visibleProjects.length;
+    updateLightbox();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!backdrop.classList.contains('open')) return;
+    if (e.key === 'Escape')       closeLightbox();
+    if (e.key === 'ArrowLeft')  { lightboxIndex = (lightboxIndex - 1 + visibleProjects.length) % visibleProjects.length; updateLightbox(); }
+    if (e.key === 'ArrowRight') { lightboxIndex = (lightboxIndex + 1) % visibleProjects.length; updateLightbox(); }
+  });
+
+  // ── Init ──
+  buildSubfilters(currentFilter);
+  buildGrid();
+})();
+
+document.body.classList.add('js-anim');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0, rootMargin: '0px 0px 0px 0px' });
+
+document.querySelectorAll('.fade-up, .stagger').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
