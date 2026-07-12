@@ -33,136 +33,143 @@ body {
 /* ── TOPBAR ── */
 .topbar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  background: rgba(255,255,255,0.94);
+  background: rgba(255,255,255,0.95);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 48px; height: 68px;
+  padding: 0 28px; height: 52px;
   transition: transform .3s ease;
 }
-.topbar-logo { display: flex; align-items: center; }
-.topbar-logo img { height: 36px; width: auto; display: block; }
-.topbar-nav { display: flex; gap: 32px; align-items: center; }
+.topbar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: clamp(160px, 18vw, 220px);
+}
+.topbar-logo img {
+  height: clamp(180px, 3.2vw, 56px);
+  width: auto;
+  max-width: 100%;
+  display: block;
+  object-fit: contain;
+}
+.topbar-nav { display: flex; gap: 20px; align-items: center; }
 .topbar-nav a {
-  font-size: 13px; font-weight: 500; letter-spacing: 0.5px;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.5px;
   color: var(--gray); text-decoration: none;
   text-transform: uppercase; transition: color .2s;
 }
 .topbar-nav a:hover { color: var(--orange); }
 .topbar-cta {
   background: var(--orange); color: #fff;
-  font-size: 12px; font-weight: 600; letter-spacing: 1px;
+  font-size: 11px; font-weight: 600; letter-spacing: 1px;
   text-transform: uppercase; text-decoration: none;
-  padding: 10px 22px; border-radius: 2px;
+  padding: 9px 16px; border-radius: 2px;
   transition: background .2s, transform .15s;
 }
 .topbar-cta:hover { background: var(--orange-dark); transform: translateY(-1px); }
 
 /* ── HERO ── */
 .hero {
-  background: var(--surface2);
-  padding: 40px 0 0;
   position: relative;
-  display: flex;
-  justify-content: center;
-}
-.hero-video-wrap {
-  position: relative;
-  width: min(100%, 960px);
-  max-width: 960px;
-  margin: -24px auto 0;
-  overflow: hidden;
-  border-radius: 18px;
-  box-shadow: 0 18px 60px rgba(15, 15, 15, 0.671);
-  background: var(--surface2);
-}
-.hero-video {
   width: 100%;
-  height: auto;
-  display: block;
-  object-fit: contain;
-}
-.hero-panel {
-  width: min(100%, 960px);
-  max-width: 960px;
-  margin: -180px auto 0;
-  padding: 60px 48px 48px;
-  background: var(--bg);
-  border-radius: 24px;
-  box-shadow: 0 18px 45px rgba(15, 15, 15, 0.08);
-  position: relative;
-  z-index: 2;
-}
-.hero-content {
-  position: relative;
-  z-index: 1;
   padding: 0;
-  max-width: 720px;
+  padding-top: 52px;
+  background: var(--dark);
 }
-.hero-left { position: relative; z-index: 1; }
+.hero-banner {
+  position: relative;
+  width: 100%;
+  min-height: min(74vh, 720px);
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+}
+.hero-banner img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+.hero-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(7,7,7,0.86) 0%, rgba(7,7,7,0.50) 48%, rgba(7,7,7,0.18) 100%);
+  z-index: 1;
+}
+.hero-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  max-width: 600px;
+  padding: clamp(20px, 4vw, 56px) clamp(20px, 4vw, 56px) clamp(72px, 10vw, 112px);
+  color: white;
+}
 .hero-tag {
   display: inline-flex; align-items: center; gap: 8px;
   font-family: 'DM Mono', monospace;
-  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
-  color: var(--orange); margin-bottom: 28px;
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: #F7C89C; margin-bottom: 18px;
 }
-.hero-tag::before { content: ''; width: 24px; height: 2px; background: var(--orange); }
+.hero-tag::before { content: ''; width: 22px; height: 2px; background: var(--orange); }
 .hero-title {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(60px, 6.5vw, 100px);
+  font-size: clamp(38px, 4.8vw, 72px);
   line-height: 0.93; letter-spacing: 1px;
-  color: var(--dark); margin-bottom: 32px;
+  color: white; margin-bottom: 18px;
 }
 .hero-title em { font-style: normal; color: var(--orange); }
 .hero-desc {
-  font-size: 17px; font-weight: 300; color: var(--gray);
-  max-width: 480px; line-height: 1.75; margin-bottom: 44px;
+  font-size: 15px; font-weight: 300; color: rgba(255,255,255,0.92);
+  max-width: 460px; line-height: 1.65; margin-bottom: 24px;
 }
-.hero-desc strong { color: var(--text); font-weight: 500; }
-.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+.hero-desc strong { color: white; font-weight: 500; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .btn-primary {
   background: var(--orange); color: #fff;
-  font-size: 13px; font-weight: 600; letter-spacing: 1px;
+  font-size: 12px; font-weight: 600; letter-spacing: 1px;
   text-transform: uppercase; text-decoration: none;
-  padding: 16px 32px; border-radius: 2px;
+  padding: 13px 24px; border-radius: 2px;
   transition: background .2s, transform .15s; display: inline-block;
 }
 .btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); }
 .btn-outline {
-  border: 1.5px solid var(--border); color: var(--text);
-  font-size: 13px; font-weight: 500; letter-spacing: 0.5px;
-  text-decoration: none; padding: 16px 32px; border-radius: 2px;
+  border: 1.5px solid rgba(255,255,255,0.32); color: white;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.5px;
+  text-decoration: none; padding: 13px 24px; border-radius: 2px;
   transition: border-color .2s, color .2s; display: inline-block;
 }
 .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
-
-
-
-
-
-
-
-.hero-tools {
-  background: var(--dark); color: white;
-  padding: 20px 28px; border-radius: 4px;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+.content-start {
+  position: relative;
+  z-index: 3;
+  margin-top: -70px;
+  background: var(--bg);
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  box-shadow: 0 -16px 36px rgba(15, 15, 15, 0.14);
+  padding-top: 64px;
 }
-.tools-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-.tools-list { display: flex; gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
-.tool-chip { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1px; color: var(--orange); }
 
 /* ── SECTIONS ── */
-section { padding: 96px 48px; border-bottom: 1px solid var(--border); }
+section { padding: 72px 48px; border-bottom: 1px solid var(--border); }
 .section-tag {
-  font-family: 'DM Mono', monospace; font-size: 11px;
+  font-family: 'DM Mono', monospace; font-size: 10px;
   letter-spacing: 2px; text-transform: uppercase;
-  color: var(--orange); display: flex; align-items: center; gap: 8px; margin-bottom: 16px;
+  color: var(--orange); display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
 }
-.section-tag::before { content: ''; width: 20px; height: 2px; background: var(--orange); }
+.section-tag::before { content: ''; width: 18px; height: 2px; background: var(--orange); }
 .section-title {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(40px, 5vw, 64px); letter-spacing: 1px;
-  color: var(--dark); line-height: 1; margin-bottom: 48px;
+  font-size: clamp(34px, 4.2vw, 56px); letter-spacing: 1px;
+  color: var(--dark); line-height: 1; margin-bottom: 32px;
 }
 
 /* ── SERVICIOS ── */
@@ -171,7 +178,7 @@ section { padding: 96px 48px; border-bottom: 1px solid var(--border); }
   gap: 0; border: 1px solid var(--border);
 }
 .servicio-card {
-  padding: 36px 32px; border-right: 1px solid var(--border);
+  padding: 28px 24px; border-right: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   transition: background .2s; position: relative; overflow: hidden;
 }
@@ -184,14 +191,14 @@ section { padding: 96px 48px; border-bottom: 1px solid var(--border); }
   transition: transform .3s ease;
 }
 .servicio-card:hover::after { transform: scaleX(1); }
-.srv-num { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--muted); margin-bottom: 14px; }
-.srv-title { font-size: 17px; font-weight: 600; color: var(--dark); margin-bottom: 10px; line-height: 1.3; }
-.srv-desc { font-size: 14px; color: var(--gray); line-height: 1.65; }
-.srv-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+.srv-num { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--muted); margin-bottom: 10px; }
+.srv-title { font-size: 15px; font-weight: 600; color: var(--dark); margin-bottom: 8px; line-height: 1.3; }
+.srv-desc { font-size: 13px; color: var(--gray); line-height: 1.55; }
+.srv-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 .srv-tag {
-  font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1px;
+  font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 1px;
   color: var(--orange); background: rgba(232,108,47,0.08);
-  padding: 4px 10px; border-radius: 2px; border: 1px solid rgba(232,108,47,0.2);
+  padding: 3px 8px; border-radius: 2px; border: 1px solid rgba(232,108,47,0.2);
 }
 
 /* ── PROCESO ── */
@@ -201,117 +208,82 @@ section { padding: 96px 48px; border-bottom: 1px solid var(--border); }
   gap: 0; position: relative;
 }
 .proceso-steps::before {
-  content: ''; position: absolute; top: 28px; left: 10%; right: 10%;
+  content: ''; position: absolute; top: 24px; left: 10%; right: 10%;
   height: 1px; background: var(--border);
 }
-.proceso-step { padding: 0 20px; text-align: center; }
+.proceso-step { padding: 0 14px; text-align: center; }
 .step-circle {
-  width: 56px; height: 56px; border-radius: 50%;
+  width: 50px; height: 50px; border-radius: 50%;
   background: white; border: 2px solid var(--border);
   display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 20px;
-  font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--gray);
+  margin: 0 auto 16px;
+  font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--gray);
   position: relative; z-index: 1; transition: all .25s;
 }
-.proceso-step:hover .step-circle { background: var(--orange); border-color: var(--orange); color: white; transform: scale(1.08); }
-.step-title { font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
-.step-desc { font-size: 12.5px; color: var(--gray); line-height: 1.5; }
-
-/* ── TARIFAS ── */
-.tarifas-intro {
-  max-width: 680px; font-size: 16px; color: var(--gray); line-height: 1.7;
-  margin-bottom: 48px; margin-top: -24px;
-}
-.tarifas-intro strong { color: var(--text); }
-.tarifas-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
-.tarifas-list { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); }
-.tarifa-row {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 20px 24px; border-bottom: 1px solid var(--border); transition: background .15s;
-}
-.tarifa-row:last-child { border-bottom: none; }
-.tarifa-row:hover { background: var(--surface); }
-.tarifa-name { font-size: 15px; font-weight: 500; color: var(--dark); }
-.tarifa-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
-.tarifa-price { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--orange); letter-spacing: 1px; white-space: nowrap; margin-left: 24px; }
-.tarifas-note {
-  margin-top: 12px; padding: 14px 18px;
-  background: rgba(232,108,47,0.06); border: 1px solid rgba(232,108,47,0.18);
-  border-radius: 2px; font-size: 12.5px; color: var(--gray); line-height: 1.6;
-}
-.tarifas-note strong { color: var(--orange); }
-.aside-card {
-  background: var(--dark); color: white;
-  padding: 36px; border-radius: 4px; margin-bottom: 20px;
-}
-.aside-title { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 1px; color: var(--orange); margin-bottom: 16px; }
-.aside-body { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.7; }
-.aside-guarantees { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
-.guarantee { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: rgba(255,255,255,0.82); }
-.guarantee-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); flex-shrink: 0; margin-top: 6px; }
-.pago-note { border: 1px solid var(--border); padding: 20px 24px; border-radius: 4px; font-size: 13.5px; color: var(--gray); line-height: 1.6; }
-.pago-note strong { color: var(--dark); }
+.proceso-step:hover .step-circle { background: var(--orange); border-color: var(--orange); color: white; transform: scale(1.06); }
+.step-title { font-size: 12px; font-weight: 600; color: var(--dark); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+.step-desc { font-size: 12px; color: var(--gray); line-height: 1.45; }
 
 /* ── SOBRE NOSOTROS ── */
-.sobre-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-.sobre-intro { font-size: 18px; font-weight: 300; color: var(--gray); line-height: 1.7; margin-bottom: 24px; }
+.sobre-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.sobre-intro { font-size: 16px; font-weight: 300; color: var(--gray); line-height: 1.65; margin-bottom: 18px; }
 .sobre-intro strong { color: var(--text); font-weight: 500; }
-.sobre-body { font-size: 15px; color: var(--gray); line-height: 1.75; margin-bottom: 32px; }
-.skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sobre-body { font-size: 14px; color: var(--gray); line-height: 1.7; margin-bottom: 24px; }
+.skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .skill-item {
   display: flex; align-items: center; gap: 10px;
-  font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.5px;
-  color: var(--mid); padding: 10px 14px;
+  font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.5px;
+  color: var(--mid); padding: 8px 12px;
   background: var(--surface); border: 1px solid var(--border); border-radius: 2px;
 }
 .skill-dot { width: 6px; height: 6px; background: var(--orange); border-radius: 50%; flex-shrink: 0; }
-.sobre-visual { display: flex; flex-direction: column; gap: 20px; }
-.exp-item { display: grid; grid-template-columns: 80px 1fr; padding: 20px 0; border-bottom: 1px solid var(--border); }
+.sobre-visual { display: flex; flex-direction: column; gap: 16px; }
+.exp-item { display: grid; grid-template-columns: 72px 1fr; padding: 16px 0; border-bottom: 1px solid var(--border); }
 .exp-item:last-child { border-bottom: none; }
-.exp-year { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 1px; padding-top: 3px; }
-.exp-role { font-size: 14px; font-weight: 500; color: var(--dark); }
-.exp-company { font-size: 13px; color: var(--muted); margin-top: 2px; }
-.exp-desc { font-size: 13px; color: var(--gray); margin-top: 6px; line-height: 1.5; }
-.cert-strip { background: var(--surface); border: 1px solid var(--border); padding: 20px 24px; border-radius: 4px; }
-.cert-strip-title { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.exp-year { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 1px; padding-top: 2px; }
+.exp-role { font-size: 13px; font-weight: 500; color: var(--dark); }
+.exp-company { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.exp-desc { font-size: 12px; color: var(--gray); margin-top: 5px; line-height: 1.45; }
+.cert-strip { background: var(--surface); border: 1px solid var(--border); padding: 16px 20px; border-radius: 4px; }
+.cert-strip-title { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
 .certs { display: flex; flex-wrap: wrap; gap: 8px; }
-.cert-badge { font-size: 12px; font-weight: 500; color: var(--orange); background: rgba(232,108,47,0.08); border: 1px solid rgba(232,108,47,0.25); padding: 5px 12px; border-radius: 2px; }
+.cert-badge { font-size: 11px; font-weight: 500; color: var(--orange); background: rgba(232,108,47,0.08); border: 1px solid rgba(232,108,47,0.25); padding: 4px 10px; border-radius: 2px; }
 
 /* ── CONTACTO ── */
 .contacto-section { background: var(--dark); color: white; border-bottom: none; }
-.contacto-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.contacto-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
 .contacto-left .section-tag { color: var(--orange-light); }
 .contacto-left .section-tag::before { background: var(--orange-light); }
-.contacto-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px,6vw,80px); letter-spacing: 1px; color: white; line-height: 0.95; margin-bottom: 24px; }
+.contacto-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px,5vw,68px); letter-spacing: 1px; color: white; line-height: 0.95; margin-bottom: 18px; }
 .contacto-title em { font-style: normal; color: var(--orange); }
-.contacto-desc { font-size: 16px; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 40px; }
-.contacto-links { display: flex; flex-direction: column; gap: 14px; }
+.contacto-desc { font-size: 15px; color: rgba(255,255,255,0.6); line-height: 1.6; margin-bottom: 24px; }
+.contacto-links { display: flex; flex-direction: column; gap: 12px; }
 .contact-link {
-  display: flex; align-items: center; gap: 16px; text-decoration: none;
-  padding: 18px 24px; background: rgba(255,255,255,0.05);
+  display: flex; align-items: center; gap: 14px; text-decoration: none;
+  padding: 14px 18px; background: rgba(255,255,255,0.05);
   border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; transition: all .2s;
 }
 .contact-link:hover { background: rgba(232,108,47,0.12); border-color: rgba(232,108,47,0.4); transform: translateX(4px); }
-.contact-link-icon { color: var(--orange); font-size: 18px; width: 20px; text-align: center; }
-.contact-link-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 2px; font-family: 'DM Mono', monospace; }
-.contact-link-value { font-size: 15px; color: white; }
-.contacto-right { display: flex; flex-direction: column; gap: 16px; }
-.response-card { background: var(--orange); color: white; padding: 36px; border-radius: 4px; }
-.response-num { font-family: 'Bebas Neue', sans-serif; font-size: 64px; color: white; line-height: 1; letter-spacing: 2px; }
-.response-label { font-size: 14px; color: rgba(255,255,255,0.8); margin-top: 4px; }
-.response-note { font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 12px; line-height: 1.6; }
-.cta-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 32px; border-radius: 4px; }
-.cta-card-title { font-size: 16px; font-weight: 500; color: white; margin-bottom: 8px; }
-.cta-card-body { font-size: 13.5px; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 20px; }
-.btn-white { display: inline-block; background: white; color: var(--dark); font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; padding: 13px 28px; border-radius: 2px; transition: background .2s; }
+.contact-link-icon { color: var(--orange); font-size: 16px; width: 18px; text-align: center; }
+.contact-link-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 2px; font-family: 'DM Mono', monospace; }
+.contact-link-value { font-size: 14px; color: white; }
+.contacto-right { display: flex; flex-direction: column; gap: 12px; }
+.response-card { background: var(--orange); color: white; padding: 28px; border-radius: 4px; }
+.response-num { font-family: 'Bebas Neue', sans-serif; font-size: 54px; color: white; line-height: 1; letter-spacing: 2px; }
+.response-label { font-size: 13px; color: rgba(255,255,255,0.8); margin-top: 4px; }
+.response-note { font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 10px; line-height: 1.55; }
+.cta-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 24px; border-radius: 4px; }
+.cta-card-title { font-size: 15px; font-weight: 500; color: white; margin-bottom: 6px; }
+.cta-card-body { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.55; margin-bottom: 16px; }
+.btn-white { display: inline-block; background: white; color: var(--dark); font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; padding: 11px 22px; border-radius: 2px; transition: background .2s; }
 .btn-white:hover { background: var(--surface2); }
 
 /* ── FOOTER ── */
-footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06); padding: 28px 48px; display: flex; justify-content: space-between; align-items: center; }
-.footer-logo img { height: 28px; width: auto; filter: brightness(0) invert(1); }
-.footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); font-family: 'DM Mono', monospace; }
-.footer-links { display: flex; gap: 20px; }
-.footer-links a { font-size: 12px; color: rgba(255,255,255,0.4); text-decoration: none; }
+footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06); padding: 22px 48px; display: flex; justify-content: space-between; align-items: center; }
+.footer-logo img { height: 24px; width: auto; filter: brightness(0) invert(1); }
+.footer-copy { font-size: 11px; color: rgba(255,255,255,0.3); font-family: 'DM Mono', monospace; }
+.footer-links { display: flex; gap: 18px; }
+.footer-links a { font-size: 11px; color: rgba(255,255,255,0.4); text-decoration: none; }
 .footer-links a:hover { color: var(--orange); }
 
 /* ── ANIMATIONS ── */
@@ -329,10 +301,12 @@ footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06); 
 
 /* ── RESPONSIVE ── */
 @media (max-width: 900px) {
-  .topbar { padding: 0 24px; }
+  .topbar { padding: 0 24px; height: 54px; }
   .topbar-nav { display: none; }
-  .hero { padding: 100px 24px 0; }
-  .hero-panel { margin: -90px auto 0; padding: 48px 24px 32px; border-radius: 18px; }
+  .hero { padding-top: 54px; }
+  .hero-banner { min-height: calc(100vh - 54px); }
+  .hero-copy { max-width: 100%; padding: 24px 24px 96px; justify-content: flex-end; }
+  .content-start { margin-top: -70px; padding-top: 72px; border-radius: 20px 20px 0 0; }
   section { padding: 64px 24px; }
   .servicios-grid { grid-template-columns: 1fr 1fr; }
   .servicio-card:nth-child(3n) { border-right: 1px solid var(--border); }
@@ -345,6 +319,10 @@ footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06); 
   footer { flex-direction: column; gap: 16px; text-align: center; padding: 24px; }
 }
 @media (max-width: 600px) {
+  .hero-copy { padding: 20px 20px 100px; }
+  .hero-title { font-size: clamp(36px, 9vw, 56px); }
+  .hero-desc { font-size: 15px; }
+  .content-start { margin-top: -50px; padding-top: 60px; }
   .servicios-grid { grid-template-columns: 1fr; }
   .servicio-card { border-right: none !important; }
   .skills-grid { grid-template-columns: 1fr; }
@@ -516,10 +494,20 @@ footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06); 
 .portfolio-cta-body { font-size: 14px; color: var(--gray); }
 
 @media (max-width: 900px) {
+  .topbar { padding: 0 24px; height: 54px; }
+  .topbar-nav { display: none; }
+  .hero { padding-top: 54px; }
+  .hero-banner { min-height: calc(100vh - 54px); }
+  .hero-copy { max-width: 100%; padding: 24px 24px 96px; justify-content: flex-end; }
+  .content-start { margin-top: -70px; padding-top: 72px; border-radius: 20px 20px 0 0; }
   .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
   .lb-nav { display: none; }
 }
 @media (max-width: 600px) {
+  .hero-copy { padding: 20px 20px 100px; }
+  .hero-title { font-size: clamp(36px, 9vw, 56px); }
+  .hero-desc { font-size: 15px; }
+  .content-start { margin-top: -50px; padding-top: 60px; }
   .portfolio-grid { grid-template-columns: 1fr; }
 }
 
@@ -530,13 +518,12 @@ footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06); 
 <!-- TOPBAR -->
 <header class="topbar" id="topbar">
   <div class="topbar-logo">
-    <img src="ingenik-logo.png" alt="Ingenik Studio">
+    <img src="logo_ingenik_fondo_transparente.png" alt="Ingenik Studio">
   </div>
   <nav class="topbar-nav">
     <a href="#servicios">Servicios</a>
     <a href="#portfolio">Portfolio</a>
     <a href="#proceso">Proceso</a>
-    <a href="#tarifas">Tarifas</a>
     <a href="#sobre-nosotros">Nosotros</a>
     <a href="#contacto">Contacto</a>
   </nav>
@@ -545,41 +532,26 @@ footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06); 
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-video-wrap">
-    <video class="hero-video" autoplay muted playsinline preload="metadata" aria-label="Animación del logo de Ingenik Studio">
-      <source src="video/movimiento%20logo%20ingenik.mp4" type="video/mp4">
-      Tu navegador no soporta este video.
-    </video>
-  </div>
-</section>
-<div class="hero-panel">
-  <div class="hero-content">
-    <div class="hero-tag">Estudio de Ingeniería Industrial</div>
-    
-    <p class="hero-desc">
-      Convertimos ideas en piezas reales. En Ingenik Studio ofrecemos
-      <strong>diseño y coordinación de fabricación</strong>
-      como servicio integral — con presupuesto cerrado y plazo garantizado.
-    </p>
-    <div class="hero-actions">
-      <a href="#contacto" class="btn-primary">Contactar ahora</a>
-      <a href="#servicios" class="btn-outline">Ver servicios</a>
-    </div>
-    <div class="hero-tools">
-      <div class="tools-label">Herramientas</div>
-      <div class="tools-list">
-        <span class="tool-chip">SolidWorks</span>
-        <span class="tool-chip">FEA</span>
-        <span class="tool-chip">CNC</span>
-        <span class="tool-chip">GD&amp;T</span>
-        <span class="tool-chip">KeyShot</span>
+  <div class="hero-banner">
+    <img src="Banner_brazo_robotico.png" alt="Banner de Ingenik Studio">
+    <div class="hero-copy">
+      <div class="hero-tag">Estudio de Ingeniería Industrial</div>
+      <h1 class="hero-title">DISEÑO Y <em>FABRICACIÓN</em><br>INDUSTRIAL</h1>
+      <p class="hero-desc">
+        Convertimos ideas en piezas reales. En Ingenik Studio ofrecemos
+        <strong>diseño y coordinación de fabricación</strong>
+        como servicio integral — con presupuesto cerrado y plazo garantizado.
+      </p>
+      <div class="hero-actions">
+        <a href="#contacto" class="btn-primary">Contactar ahora</a>
+        <a href="#servicios" class="btn-outline">Ver servicios</a>
       </div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- SERVICIOS -->
-<section id="servicios">
+<section id="servicios" class="content-start">
   <div class="section-tag">Servicios</div>
   <h2 class="section-title fade-up">LO QUE PODEMOS<br>HACER POR TI</h2>
   <div class="servicios-grid stagger">
@@ -698,86 +670,6 @@ footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06); 
   </div>
   <div class="lb-counter" id="lb-counter"></div>
 </div>
-
-<!-- TARIFAS -->
-<section id="tarifas">
-  <div class="section-tag">Tarifas</div>
-  <h2 class="section-title fade-up">TARIFAS<br>ORIENTATIVAS</h2>
-  <p class="tarifas-intro">
-    Publicamos precios estimados para que puedas valorar si encajamos con tu proyecto antes de contactarnos.
-    <strong>Cada proyecto recibe su presupuesto personalizado</strong> tras el briefing — estos valores son
-    puntos de partida, no precios cerrados.
-  </p>
-  <div class="tarifas-layout">
-    <div>
-      <div class="tarifas-list">
-        <div class="tarifa-row">
-          <div class="tarifa-info">
-            <div class="tarifa-name">Diseño básico</div>
-            <div class="tarifa-desc">Plano técnico o modelado 3D de pieza simple</div>
-          </div>
-          <div class="tarifa-price">desde 150 €</div>
-        </div>
-        <div class="tarifa-row">
-          <div class="tarifa-info">
-            <div class="tarifa-name">Diseño completo</div>
-            <div class="tarifa-desc">Ensamblaje complejo + planos + BOM completa</div>
-          </div>
-          <div class="tarifa-price">desde 600 €</div>
-        </div>
-        <div class="tarifa-row">
-          <div class="tarifa-info">
-            <div class="tarifa-name">Renderizado 3D</div>
-            <div class="tarifa-desc">Set de 5 imágenes fotorrealistas alta resolución</div>
-          </div>
-          <div class="tarifa-price">desde 200 €</div>
-        </div>
-        <div class="tarifa-row">
-          <div class="tarifa-info">
-            <div class="tarifa-name">Consultoría / FEA</div>
-            <div class="tarifa-desc">Análisis o revisión técnica de proyecto</div>
-          </div>
-          <div class="tarifa-price">desde 80 €/h</div>
-        </div>
-        <div class="tarifa-row">
-          <div class="tarifa-info">
-            <div class="tarifa-name">Proyecto integral</div>
-            <div class="tarifa-desc">Diseño + fabricación coordinada + documentación</div>
-          </div>
-          <div class="tarifa-price">A medida</div>
-        </div>
-        <div class="tarifa-row">
-          <div class="tarifa-info">
-            <div class="tarifa-name">Soporte mensual</div>
-            <div class="tarifa-desc">Horas técnicas recurrentes (retainer mensual)</div>
-          </div>
-          <div class="tarifa-price">desde 400 €/mes</div>
-        </div>
-      </div>
-      <div class="tarifas-note">
-        <strong>Precios orientativos sin IVA.</strong> El presupuesto definitivo depende del alcance,
-        complejidad y plazo de cada proyecto. Pago: 50% al inicio · 50% en la entrega.
-        Escríbenos con los detalles y te enviamos propuesta en 24h.
-      </div>
-    </div>
-    <div class="tarifas-aside">
-      <div class="aside-card">
-        <div class="aside-title">Precio cerrado siempre</div>
-        <div class="aside-body">Antes de empezar cualquier proyecto recibes un presupuesto detallado con precio fijo y plazo garantizado. Sin revisiones al alza ni costes ocultos.</div>
-        <div class="aside-guarantees">
-          <div class="guarantee"><div class="guarantee-dot"></div><span>Presupuesto cerrado sin costes adicionales</span></div>
-          <div class="guarantee"><div class="guarantee-dot"></div><span>Revisiones incluidas en cada fase</span></div>
-          <div class="guarantee"><div class="guarantee-dot"></div><span>Plazo garantizado por contrato</span></div>
-          <div class="guarantee"><div class="guarantee-dot"></div><span>Archivos nativos entregados al cliente</span></div>
-        </div>
-      </div>
-      <div class="pago-note">
-        <strong>¿No sabes qué necesitas exactamente?</strong><br>
-        Sin problema. Con una llamada de 30 minutos definimos el alcance y te enviamos propuesta personalizada.
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- SOBRE NOSOTROS -->
 <section id="sobre-nosotros" class="proceso-section">
@@ -909,7 +801,6 @@ footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06); 
   <div class="footer-links">
     <a href="#servicios">Servicios</a>
     <a href="#portfolio">Portfolio</a>
-    <a href="#tarifas">Tarifas</a>
     <a href="#contacto">Contacto</a>
   </div>
 </footer>
