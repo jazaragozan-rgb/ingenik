@@ -226,6 +226,7 @@ section { padding: 72px 48px; border-bottom: 1px solid var(--border); }
 
 /* ── SOBRE NOSOTROS ── */
 .sobre-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+#sobre-nosotros .sobre-layout { grid-template-columns: 1fr; max-width: 800px; }
 .sobre-intro { font-size: 16px; font-weight: 300; color: var(--gray); line-height: 1.65; margin-bottom: 18px; }
 .sobre-intro strong { color: var(--text); font-weight: 500; }
 .sobre-body { font-size: 14px; color: var(--gray); line-height: 1.7; margin-bottom: 24px; }
@@ -522,7 +523,6 @@ footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06); 
   </div>
   <nav class="topbar-nav">
     <a href="#servicios">Servicios</a>
-    <a href="#portfolio">Portfolio</a>
     <a href="#proceso">Proceso</a>
     <a href="#sobre-nosotros">Nosotros</a>
     <a href="#contacto">Contacto</a>
@@ -629,7 +629,7 @@ footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06); 
 
 
 <!-- PORTFOLIO -->
-<section id="portfolio" class="portfolio-section">
+<section id="portfolio" class="portfolio-section" hidden>
   <div class="section-tag">Portfolio</div>
   <h2 class="section-title fade-up">NUESTROS<br>PROYECTOS</h2>
 
@@ -700,44 +700,6 @@ footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06); 
         <div class="skill-item"><div class="skill-dot"></div>Gestión de proyectos</div>
       </div>
     </div>
-    <div class="sobre-visual">
-      <div class="exp-timeline">
-        <div class="exp-item">
-          <div class="exp-year">2015–<br>HOY</div>
-          <div>
-            <div class="exp-role">Ingenik Studio</div>
-            <div class="exp-company">Estudio independiente · Sevilla</div>
-            <div class="exp-desc">Diseño 3D, planos técnicos, renderizado y coordinación de fabricación para clientes industriales en España y Europa.</div>
-          </div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-year">2012–<br>2015</div>
-          <div>
-            <div class="exp-role">Ingeniería de Diseño</div>
-            <div class="exp-company">Empresa Industrial</div>
-            <div class="exp-desc">Desarrollo de componentes mecánicos, análisis FEA y gestión de proveedores de mecanizado.</div>
-          </div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-year">2007–<br>2012</div>
-          <div>
-            <div class="exp-role">Grado en Ingeniería Mecánica</div>
-            <div class="exp-company">Universidad de Sevilla</div>
-            <div class="exp-desc">Especialización en diseño de máquinas y fabricación industrial.</div>
-          </div>
-        </div>
-      </div>
-      <div class="cert-strip">
-        <div class="cert-strip-title">Certificaciones y herramientas</div>
-        <div class="certs">
-          <span class="cert-badge">SolidWorks CSWA</span>
-          <span class="cert-badge">FEA / Simulación</span>
-          <span class="cert-badge">ISO 1101 GD&amp;T</span>
-          <span class="cert-badge">CNC Programación</span>
-          <span class="cert-badge">KeyShot Rendering</span>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -800,7 +762,6 @@ footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06); 
   <div class="footer-copy">© 2025 · Ingenik Studio · Sevilla</div>
   <div class="footer-links">
     <a href="#servicios">Servicios</a>
-    <a href="#portfolio">Portfolio</a>
     <a href="#contacto">Contacto</a>
   </div>
 </footer>
